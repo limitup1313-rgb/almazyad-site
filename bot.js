@@ -5,7 +5,7 @@
 
 // ⬇️ حط هنا رابط الـWorker بعد ما تنشره في Cloudflare، بدون / في الآخر
 //    مثال: 'https://almazyad-bot.xxxx.workers.dev'   (اتركه فاضي = الأزرار بس تشتغل)
-const BOT_API = 'https://almazyad-bot.almazyad.workers.dev';
+const BOT_API = 'https://almazyad-bot.almazyad-office.workers.dev';
 window.MZ_API = BOT_API;
 // اختياري: مفتاح Cloudflare Turnstile العام (Site Key) لحماية الطلبات من البوتات المزعجة
 const BOT_TURNSTILE = '';
