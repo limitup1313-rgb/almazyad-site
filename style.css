@@ -324,3 +324,16 @@ footer{background:var(--green-deep);color:rgba(255,255,255,.85);padding:60px 0 2
 .new-badge{position:absolute;top:14px;right:14px;z-index:2;background:#F6C343;color:#5A3D00;font-weight:800;padding:5px 16px;border-radius:50px;font-size:.9rem}
 @media (max-width:640px){.featured-post{grid-column:auto;grid-row:auto}.featured-post .thumb{min-height:200px}}
 .article ul.checklist{list-style:none;margin-right:0}.article ul.checklist li{background:var(--bg);padding:10px 14px;border-radius:10px;font-weight:500}
+/* v11: الرئيسية مختصرة مثل الموقع الأصلي */
+.hero h1.h1-welcome{font-size:clamp(1.6rem,3.6vw,2.6rem);min-height:0;max-width:900px;margin:0 auto}
+.hero-maroof{display:block;margin:26px auto 0;height:52px;width:auto;border-radius:10px;background:#fff;padding:4px;animation:up .8s .6s ease both}
+.offer-sec{padding:40px 0 10px}
+.offer{background:linear-gradient(135deg,var(--green-deep),var(--green));color:#fff;border-radius:var(--radius);padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.offer b{display:block;font-size:1.35rem;margin-bottom:4px}
+.offer span{opacity:.92}
+.offer .btn{background:#fff;color:var(--green-deep)}
+.ipo small{font-size:.98rem;line-height:1.8}
+.foot.foot-simple{grid-template-columns:1.4fr 1fr}
+@media (max-width:640px){.offer{flex-direction:column;text-align:center}.foot.foot-simple{grid-template-columns:1fr}}
+.contact-grid{align-items:start}
+.channels{align-content:start}

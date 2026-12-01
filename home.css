@@ -1,0 +1,157 @@
+/* ============ مكتب المزيد - تصميم الرئيسية (v12) ============
+   الفكرة: شهادة أسهم. خطوط الجيوشيه اللي على الشهادات والعملات،
+   والإطار المزدوج المأخوذ من شعار المكتب، ولمسة ذهبية مثل ختم الشهادة */
+:root{
+  --ink:#0E2A1A;
+  --g1:#0B4F23;
+  --g2:#117A34;
+  --paper:#F3F6F2;
+  --gold:#B8924A;
+  --gold-l:#E2C98E;
+}
+body{background:var(--paper);color:var(--ink)}
+.skip{position:absolute;right:-9999px;top:8px;background:#fff;color:var(--g1);padding:8px 14px;border-radius:8px;z-index:9999}
+.skip:focus{right:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ---------- الهيدر ---------- */
+.h-logo img{height:58px;width:58px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(17,122,52,.35)}
+.h-btn-gold{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#2A1E05;font-weight:800;border:0;box-shadow:0 6px 18px rgba(184,146,74,.35)}
+.h-btn-gold:hover{filter:brightness(1.05);transform:translateY(-2px)}
+
+/* ---------- البانر ---------- */
+.h-hero{position:relative;overflow:hidden;color:#fff;padding:150px 0 150px;
+  background:url(images/guilloche.svg) center/1200px 400px repeat, radial-gradient(120% 90% at 20% 30%,#18904A 0%,var(--g2) 35%,var(--g1) 75%,#073A19 100%)}
+.h-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent);opacity:.7}
+.h-hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.h-ribbon{display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 18px;border:1px solid rgba(226,201,142,.6);color:var(--gold-l);border-radius:999px;font-weight:700;font-size:.95rem;background:rgba(0,0,0,.12)}
+.h-ribbon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h-hero h1{margin:22px 0 20px;line-height:1.3}
+.h-hero .h1-a{display:block;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:500;opacity:.88;margin-bottom:10px}
+.h-hero .h1-b{display:block;font-size:clamp(2rem,4.4vw,3.35rem);font-weight:800;letter-spacing:-.01em}
+.h-hero p{font-size:1.08rem;line-height:2;opacity:.9;max-width:58ch;margin:0}
+.h-hero-btns{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:32px}
+.h-maroof{height:48px;width:auto;border-radius:10px;background:#fff;padding:4px 8px}
+
+/* الختم: الشعار داخل حلقة جيوشيه ذهبية تدور بهدوء */
+.h-seal{position:relative;aspect-ratio:1;width:min(100%,430px);justify-self:center}
+.h-seal-ring{position:absolute;inset:0;width:100%;height:100%;animation:h-spin 120s linear infinite}
+.h-seal-disc{position:absolute;inset:19%;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:0 0 0 6px rgba(255,255,255,.14),0 0 0 7px rgba(226,201,142,.55),0 30px 60px rgba(0,0,0,.35)}
+.h-seal-disc img{width:92%;height:92%;object-fit:contain}
+@keyframes h-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.h-seal-ring{animation:none}}
+
+/* ---------- كوبون العرض ---------- */
+.h-offer-wrap{position:relative;z-index:3;margin-top:-62px}
+.h-coupon{display:grid;grid-template-columns:1fr auto;background:#fff;border-radius:22px;position:relative;
+  box-shadow:0 24px 50px rgba(11,79,35,.16)}
+.h-coupon::before{content:"";position:absolute;inset:8px;border:1px solid rgba(184,146,74,.55);border-radius:16px;pointer-events:none}
+.h-coupon-main{padding:30px 38px}
+.h-coupon-main b{display:block;color:var(--g1);font-size:clamp(1.35rem,2.4vw,1.75rem);font-weight:800;margin-bottom:6px}
+.h-coupon-main span{color:#4B5E52;font-size:1.05rem}
+.h-coupon-stub{position:relative;display:grid;place-items:center;padding:24px 36px;border-right:2px dashed rgba(184,146,74,.6)}
+.h-coupon-stub::before,.h-coupon-stub::after{content:"";position:absolute;right:-13px;width:24px;height:24px;border-radius:50%;background:var(--paper)}
+.h-coupon-stub::before{top:-12px}.h-coupon-stub::after{bottom:-12px}
+
+/* ---------- الاكتتابات: كل بطاقة مثل شهادة سهم ---------- */
+.h-ipos{padding:80px 0 90px}
+.h-certs{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.cert{position:relative;display:block;background:#fff;border-radius:20px;padding:34px 34px 30px;color:var(--ink);overflow:hidden;
+  border-top:6px solid var(--c);box-shadow:0 2px 0 rgba(11,79,35,.06)}
+.cert::before{content:"";position:absolute;inset:12px;border:1px solid rgba(17,122,52,.18);border-radius:12px;pointer-events:none}
+.cert::after{content:"";position:absolute;left:-90px;bottom:-90px;width:240px;height:240px;background:url(images/seal-ring.svg) center/contain no-repeat;opacity:.22}
+.cert-flag{display:block;width:62px;height:40px;border-radius:6px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.15);margin-bottom:20px}
+.cert-flag svg{width:100%;height:100%;display:block}
+.cert h3{font-size:1.22rem;line-height:1.6;color:var(--g1);margin-bottom:10px;position:relative}
+.cert p{color:#53665A;line-height:1.9;position:relative;max-width:46ch}
+.cert-go{position:absolute;left:28px;top:30px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(17,122,52,.25);transition:background .25s,border-color .25s}
+.cert-go svg{width:18px;height:18px;fill:none;stroke:var(--g2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.cert:hover .cert-go,.cert:focus-visible .cert-go{background:var(--g2);border-color:var(--g2)}
+.cert:hover .cert-go svg,.cert:focus-visible .cert-go svg{stroke:#fff}
+
+/* ---------- آراء العملاء ---------- */
+.h-title{text-align:center;color:var(--g1);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:38px}
+.h-title::after{content:"";display:block;width:90px;height:10px;margin:14px auto 0;
+  background:radial-gradient(circle,var(--gold) 3px,transparent 3.5px) center/18px 10px repeat-x}
+.h-reviews{padding:80px 0;background:#fff;border-top:1px solid rgba(17,122,52,.1);border-bottom:1px solid rgba(17,122,52,.1)}
+.h-reviews .review{background:var(--paper);border-radius:18px;padding:12px;box-shadow:none;border:1px solid rgba(17,122,52,.12)}
+.h-reviews .review img{border-radius:10px}
+.h-reviews .slider-nav button{border-color:var(--g2);color:var(--g2)}
+
+/* ---------- التواصل ---------- */
+.h-contact{padding:90px 0;color:#fff;
+  background:url(images/guilloche.svg) center/1200px 400px repeat,linear-gradient(160deg,var(--g1),#073A19)}
+.h-title-light{color:#fff}
+.h-contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start}
+.h-channels{display:grid;gap:16px}
+.h-ch{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(226,201,142,.35);color:#fff;transition:background .25s}
+.h-ch:hover{background:rgba(255,255,255,.13)}
+.h-ch b{display:block;font-size:1.1rem}
+.h-ch small{opacity:.8;font-size:.95rem}
+.h-ch-ic{flex-shrink:0;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold-l),var(--gold))}
+.h-ch-ic svg{width:26px;height:26px;fill:none;stroke:#2A1E05;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h-ch-ic svg[fill="#fff"]{fill:#2A1E05;stroke:none}
+.h-contact form{background:#fff;color:var(--ink);border-radius:22px;padding:32px;position:relative;margin:0}
+.h-contact form::before{content:"";position:absolute;inset:8px;border:1px solid rgba(184,146,74,.45);border-radius:16px;pointer-events:none}
+.h-contact form h3{color:var(--g1)}
+
+/* ---------- الفوتر ---------- */
+.h-footer{background:#062F15}
+.h-foot{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;padding-top:10px;color:rgba(255,255,255,.85)}
+.h-foot-about{display:flex;gap:20px;align-items:flex-start}
+.h-foot-logo{width:84px;height:84px;border-radius:50%;background:#fff;flex-shrink:0;box-shadow:0 0 0 3px rgba(226,201,142,.6)}
+.h-foot h4{color:#fff;margin-bottom:10px;font-size:1.15rem}
+.h-foot p{line-height:1.9;max-width:52ch}
+.h-mini-flags{display:flex;gap:10px;margin:4px 0 18px}
+.h-mini-flags a{width:46px;height:30px;border-radius:5px;overflow:hidden;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.h-mini-flags svg{width:100%;height:100%;display:block}
+
+/* ---------- الجوال ---------- */
+@media (max-width:900px){
+  .h-hero{padding:120px 0 120px;text-align:center}
+  .h-hero-grid{grid-template-columns:1fr;gap:34px}
+  .h-seal{order:-1;width:min(70vw,280px)}
+  .h-hero p{margin:auto}
+  .h-hero-btns{justify-content:center}
+  .h-coupon{grid-template-columns:1fr;text-align:center}
+  .h-coupon-main{padding:28px 24px 18px}
+  .h-coupon-stub{border-right:0;border-top:2px dashed rgba(184,146,74,.6);padding:22px 20px 28px}
+  .h-coupon-stub::before,.h-coupon-stub::after{top:-13px;bottom:auto}
+  .h-coupon-stub::before{right:-12px}.h-coupon-stub::after{right:auto;left:-12px}
+  .h-certs{grid-template-columns:1fr}
+  .h-contact-grid{grid-template-columns:1fr}
+  .h-foot{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .cert{padding:28px 24px 26px}
+  .cert-go{left:20px;top:24px}
+  .h-foot-about{flex-direction:column;align-items:center;text-align:center}
+  .h-foot-others{text-align:center}
+  .h-mini-flags{justify-content:center}
+}
+@media (max-width:900px){.h-ipos{padding:44px 0 60px}.h-hero p{line-height:1.9;font-size:1rem}}
+/* v12.1 القصة: فتحة صغيرة مقصوصة فعلاً بدل الدوائر الواضحة */
+.h-coupon{background:none;box-shadow:none;filter:drop-shadow(0 16px 28px rgba(11,79,35,.13))}
+.h-coupon::before{display:none}
+.h-coupon-main,.h-coupon-stub{background:#fff;--n:9px;
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.h-coupon-main{border-radius:0 22px 22px 0;
+  -webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000);
+          mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000)}
+.h-coupon-stub{border-radius:22px 0 0 22px;border-right:0;
+  -webkit-mask:radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000);
+          mask:radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000)}
+.h-coupon-stub::before{content:"";position:absolute;top:16px;bottom:16px;right:0;width:0;height:auto;border-radius:0;background:none;border-right:2px dashed rgba(184,146,74,.55)}
+.h-coupon-stub::after{display:none}
+@media (max-width:900px){
+  .h-coupon-main{border-radius:22px 22px 0 0;
+    -webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000);
+            mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000)}
+  .h-coupon-stub{border-radius:0 0 22px 22px;border-top:0;
+    -webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000);
+            mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000)}
+  .h-coupon-stub::before{top:0;bottom:auto;right:16px;left:16px;border-right:0;border-top:2px dashed rgba(184,146,74,.55)}
+}
+.h-coupon-main,.h-coupon-stub{-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:900px){.h-coupon-stub::before{width:auto;height:0}}
