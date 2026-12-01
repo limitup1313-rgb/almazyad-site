@@ -98,14 +98,14 @@ if (form) form.onsubmit = async e => {
     btn.disabled = true;
     try {
       const r = await fetch(window.MZ_API + '/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: v('name'), phone: v('phone'), type, ipo, note: v('msg'), consent: true, source: 'form', turnstile: (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '' }) });
+        body: JSON.stringify({ name: v('name'), phone: (window.mzPhone ? window.mzPhone(v('cc'), v('phone')) : v('phone')), type, ipo, note: v('msg'), consent: true, source: 'form', turnstile: (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '' }) });
       const d = await r.json();
       if (!d.ok) throw new Error(d.error);
       form.innerHTML = `<h3>✅ وصلنا طلبك</h3><p>رقم طلبك ${d.ref}، وخدمة العملاء بيتواصلون معك قريب 🙏</p>`;
       return;
     } catch (ex) { alertBox(ex.message); btn.disabled = false; return; }
   }
-  const text = `السلام عليكم\nالاسم: ${v('name')}\nالجوال: ${v('phone')}\nنوع الطلب: ${v('type')}` + (v('msg') ? `\nملاحظات: ${v('msg')}` : '');
+  const text = `السلام عليكم\nالاسم: ${v('name')}\nالجوال: ${window.mzPhone ? window.mzPhone(v('cc'), v('phone')) : v('phone')}\nنوع الطلب: ${v('type')}` + (v('msg') ? `\nملاحظات: ${v('msg')}` : '');
   open(`https://wa.me/${WA}?text=` + encodeURIComponent(text), '_blank');
 };
 // تحقق Turnstile للفورم إذا مفعل

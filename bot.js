@@ -70,7 +70,7 @@ const BOT_WA = '966500251313';
   .lead b{display:block;color:#0B4F23;margin-bottom:8px}
   .lead input,.lead select{width:100%;border:1.5px solid #DDE5DF;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:.9rem;margin-bottom:8px;background:#F8FAF8}
   .lead input:focus,.lead select:focus{outline:none;border-color:#117A34;background:#fff}
-  .lead .row{display:flex;gap:8px}.lead .row > *{flex:1}
+  .lead .row{display:flex;gap:8px}.lead .row > *{flex:1}.lead .row.ph select{flex:0 0 36%}
   .lead label.ok{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:#5F6E64;margin:4px 0 10px;line-height:1.6}
   .lead label.ok input{width:auto;margin-top:4px}
   .lead .hp{position:absolute;left:-9999px}
@@ -138,6 +138,18 @@ const BOT_WA = '966500251313';
     sc.onload = cb; document.head.appendChild(sc);
   }
 
+
+  // أرقام الخليج: مفتاح الدولة + تجهيز الرقم بصيغة دولية
+  const CC = [['+966','🇸🇦 السعودية'],['+971','🇦🇪 الإمارات'],['+965','🇰🇼 الكويت'],['+974','🇶🇦 قطر'],['+973','🇧🇭 البحرين'],['+968','🇴🇲 عمان']];
+  const ccOpts = CC.map(([c, n]) => `<option value="${c}" title="${n.split(' ')[1]}">${n.split(' ')[0]} ${c}</option>`).join('');
+  const fullPhone = (cc, raw) => {
+    let d = String(raw || '').replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/[^\d+]/g, '');
+    if (d.startsWith('00')) d = '+' + d.slice(2);
+    if (d.startsWith('+')) return d;
+    return cc + d.replace(/^0+/, '');
+  };
+  window.MZ_CC_OPTS = ccOpts; window.mzPhone = fullPhone;
+
   function offerLead() {
     const m = document.createElement('div'); m.className = 'msg b';
     m.innerHTML = 'تبغى ترفع طلبك الحين وخدمة العملاء يتواصلون معك؟<br><button type="button" class="wa-link" style="border:none;cursor:pointer;background:#117A34;font-family:inherit">ارفع طلبي ✍️</button>';
@@ -150,7 +162,7 @@ const BOT_WA = '966500251313';
     const f = document.createElement('form'); f.className = 'lead';
     f.innerHTML = `<b>📝 بيانات طلبك</b>
       <input name="name" placeholder="الاسم" maxlength="60" required>
-      <input name="phone" type="tel" placeholder="رقم الجوال 05xxxxxxxx" maxlength="20" required>
+      <div class="row ph"><input name="phone" type="tel" inputmode="tel" dir="ltr" placeholder="رقم الجوال" maxlength="20" required><select name="cc" dir="ltr" aria-label="مفتاح الدولة">${ccOpts}</select></div>
       <select name="type" required>${opts(TYPES, 'نوع الطلب')}</select>
       <select name="ipo">${opts(IPOS, 'الاكتتاب')}</select>
       <div class="row"><input name="city" placeholder="المدينة" maxlength="40"><select name="time"><option value="">وقت التواصل</option><option>صباحاً</option><option>مساءً</option><option>أي وقت</option></select></div>
@@ -162,7 +174,7 @@ const BOT_WA = '966500251313';
     f.onsubmit = async e => {
       e.preventDefault();
       const fd = new FormData(f), btn = f.querySelector('button'), err = f.querySelector('.err');
-      const payload = { name: fd.get('name'), phone: fd.get('phone'), type: fd.get('type'), ipo: fd.get('ipo'), city: fd.get('city'), time: fd.get('time'), website: fd.get('website'), consent: !!fd.get('consent'), source: 'bot', turnstile: fd.get('cf-turnstile-response') || '' };
+      const payload = { name: fd.get('name'), phone: fullPhone(fd.get('cc'), fd.get('phone')), type: fd.get('type'), ipo: fd.get('ipo'), city: fd.get('city'), time: fd.get('time'), website: fd.get('website'), consent: !!fd.get('consent'), source: 'bot', turnstile: fd.get('cf-turnstile-response') || '' };
       btn.disabled = true; btn.textContent = 'جاري الإرسال...'; err.textContent = '';
       try {
         const r = await fetch(BOT_API + '/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });

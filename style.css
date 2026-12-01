@@ -337,3 +337,5 @@ footer{background:var(--green-deep);color:rgba(255,255,255,.85);padding:60px 0 2
 @media (max-width:640px){.offer{flex-direction:column;text-align:center}.foot.foot-simple{grid-template-columns:1fr}}
 .contact-grid{align-items:start}
 .channels{align-content:start}
+
+.ph-row{display:flex;gap:8px}.ph-row input{flex:1}.ph-row select{width:auto!important;flex:0 0 44%}

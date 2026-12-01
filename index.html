@@ -156,7 +156,9 @@
       <form id="form" class="reveal d1">
         <h3>اترك رقم هاتفك و استفسارك</h3>
         <div class="field"><label for="name">الاسم</label><input id="name" required placeholder="اسمك الكريم"></div>
-        <div class="field"><label for="phone">رقم الجوال</label><input id="phone" type="tel" required placeholder="05xxxxxxxx"></div>
+        <div class="field"><label for="phone">رقم الجوال</label><div class="ph-row"><input id="phone" type="tel" inputmode="tel" dir="ltr" required placeholder="رقم الجوال"><select id="cc" dir="ltr" aria-label="مفتاح الدولة">
+            <option value="+966">🇸🇦 السعودية +966</option><option value="+971">🇦🇪 الإمارات +971</option><option value="+965">🇰🇼 الكويت +965</option><option value="+974">🇶🇦 قطر +974</option><option value="+973">🇧🇭 البحرين +973</option><option value="+968">🇴🇲 عمان +968</option>
+          </select></div></div>
         <div class="field"><label for="type">نوع الطلب</label>
           <select id="type">
             <option>بيع أسهم بنك الريان</option>
