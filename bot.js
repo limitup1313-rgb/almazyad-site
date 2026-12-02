@@ -92,7 +92,7 @@ const BOT_WA = '966500251313';
     <div class="bot-body"></div>
     <div class="quick"></div>
     <form class="bot-in"><input placeholder="${BOT_API ? 'اكتب سؤالك هنا...' : 'اختار من الأسئلة فوق 👆'}" maxlength="600" ${BOT_API ? '' : 'disabled'}><button aria-label="إرسال" ${BOT_API ? '' : 'disabled'}>${ICON.send}</button></form>
-    <div class="bot-note">مساعد آلي للمعلومات العامة، وما يقدم توصيات استثمارية</div>`;
+    <div class="bot-note">مساعد ذكاء اصطناعي ممكن يغلط، ردوده معلومات عامة وما هي استشارة مالية. <a href="terms.html" target="_blank" style="color:inherit;text-decoration:underline">الشروط</a></div>`;
   document.body.append(fab, box);
 
   const body = box.querySelector('.bot-body'), quick = box.querySelector('.quick');
