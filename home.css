@@ -188,3 +188,4 @@ body{background:var(--paper);color:var(--ink)}
 @media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-card{padding:24px 20px}.calc-btns .btn{flex:1;justify-content:center;text-align:center}}
 @media (max-width:380px){.calc-countries{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.calc-btns{flex-direction:column}.calc-btns .btn{width:100%}.calc-chip{font-size:.88rem;padding:9px 6px}}
+.calc-upd{margin-top:6px;opacity:.8}

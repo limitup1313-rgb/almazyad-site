@@ -146,7 +146,7 @@ const BOT_WA = '966500251313';
           v.classList.add('val');
           v.innerHTML = `سعر إغلاق سهم مصرف الريان ${R.dayLabel(d)}: ${d.price.toFixed(3)} ريال قطري<br>${n} سهم × ${d.price.toFixed(3)} = ${R.fmt(r.qar)} ريال قطري` +
             (r.div > 0 ? `<br>+ أرباح متراكمة: ${R.fmt(r.div)} ريال قطري` : '') +
-            `<b class="big">≈ ${R.fmt(r.local, c.dec)} ${c.curName}</b><small>قيمة تقريبية بسعر الإغلاق، قبل الرسوم</small>`;
+            `<b class="big">≈ ${R.fmt(r.local, c.dec)} ${c.curName}</b><small>قيمة تقريبية بسعر الإغلاق، قبل الرسوم<br>🕐 يتحدث السعر كل يوم الساعة 1:20 الظهر بتوقيت السعودية (من الأحد للخميس)</small>`;
           history.push({ role: 'user', content: `كم تسوى ${n} سهم؟ (${c.name})` }, { role: 'assistant', content: `قيمتها تقريباً ${R.fmt(r.local, c.dec)} ${c.curName} بسعر إغلاق ${d.price}` });
           if (BOT_API) offerLead({ type: 'بيع أسهم', ipo: 'بنك الريان (قطر)' });
         };
