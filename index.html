@@ -85,6 +85,41 @@
   </div>
 </section>
 
+<section class="h-stock" id="stock" hidden>
+  <div class="container">
+    <div class="st-card">
+      <div class="st-head">
+        <h2>سهم مصرف الريان</h2>
+        <span data-s="day"></span>
+      </div>
+      <div class="st-grid">
+        <div class="st-item"><small>سعر الإغلاق</small><b><span data-s="close"></span> <i>ر.ق</i></b></div>
+        <div class="st-item"><small>قيمة <span data-s="shares"></span> سهم</small><b><span data-s="value"></span> <i>ر.ق</i></b><em data-s="calc"></em></div>
+        <div class="st-item st-div" hidden><small>الأرباح المتراكمة</small><b><span data-s="div"></span> <i>ر.ق</i></b></div>
+        <div class="st-item st-div st-total" hidden><small>المجموع</small><b><span data-s="total"></span> <i>ر.ق</i></b></div>
+      </div>
+      <p class="st-note">يتحدث تلقائياً بعد إغلاق بورصة قطر من الأحد للخميس، والأرقام للاسترشاد فقط</p>
+    </div>
+  </div>
+</section>
+
+<section class="h-price" id="rayan-price" hidden>
+  <div class="container">
+    <div class="h-price-card">
+      <div class="h-price-head">
+        <h2>سعر إغلاق سهم مصرف الريان</h2>
+        <span class="h-price-date" id="rp-date"></span>
+      </div>
+      <div class="h-price-rows">
+        <div class="h-price-row"><span>سعر الإغلاق</span><b><span id="rp-price"></span> ريال قطري</b></div>
+        <div class="h-price-row"><span>قيمة <span id="rp-shares"></span> سهم<small class="h-price-calc" dir="ltr" id="rp-calc"></small></span><b><span id="rp-value"></span> ريال قطري</b></div>
+        <div class="h-price-row" id="rp-div-row" hidden><span>الأرباح المتراكمة</span><b><span id="rp-div"></span> ريال قطري</b></div>
+        <div class="h-price-row h-price-total"><span>المجموع</span><b><span id="rp-total"></span> ريال قطري</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="ipos" class="h-ipos">
   <div class="container h-certs">
       <a href="#contact" class="cert" style="--c:#8A1538">
@@ -209,5 +244,6 @@
 
 <script src="main.js"></script>
 <script src="bot.js"></script>
+<script src="stock.js"></script>
 </body>
 </html>
