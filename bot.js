@@ -60,6 +60,13 @@ const BOT_WA = '966500251313';
   .quick button{flex-shrink:0;white-space:nowrap;border:1.5px solid #117A34;background:#fff;color:#117A34;border-radius:20px;padding:6px 12px;font-family:inherit;font-size:.85rem;cursor:pointer;transition:.2s}
   .quick button:hover{background:#117A34;color:#fff}
   .quick button:first-child{background:#117A34;color:#fff}
+  .msg .flags{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .msg .flags button{display:flex;align-items:center;gap:5px;justify-content:center;font-family:inherit;font-size:.8rem;font-weight:700;padding:7px 4px;border-radius:10px;border:1.5px solid #117A34;background:#fff;color:#0B4F23;cursor:pointer}
+  .msg .flags button:hover{background:#117A34;color:#fff}
+  .msg .flags svg{width:20px;height:13px;border-radius:2px;flex-shrink:0}
+  .msg .sh{display:flex;gap:6px;margin-top:8px}.msg .sh input{flex:1;min-width:0;font-family:inherit;font-size:1rem;font-weight:700;text-align:center;padding:7px;border:1.5px solid #117A34;border-radius:10px}
+  .msg .sh button{font-family:inherit;font-weight:700;border:none;border-radius:10px;background:#117A34;color:#fff;padding:7px 14px;cursor:pointer}
+  .msg.val b.big{display:block;font-size:1.35rem;color:#0B4F23;margin:4px 0}
   .bot-in{display:flex;gap:8px;padding:12px;border-top:1px solid #E4ECE6;background:#fff}
   .bot-in input{flex:1;border:2px solid #DDE5DF;border-radius:24px;padding:10px 16px;font-family:inherit;font-size:.95rem;outline:none}
   .bot-in input:focus{border-color:#117A34}
@@ -116,6 +123,40 @@ const BOT_WA = '966500251313';
     body.scrollTop = body.scrollHeight;
   }
 
+  // ---------- كم تسوى أسهمي؟ (سعر الريان اليومي) ----------
+  function msgEl(html) { const m = document.createElement('div'); m.className = 'msg b'; m.innerHTML = html; body.appendChild(m); body.scrollTop = body.scrollHeight; return m; }
+  function sharesFlow() {
+    const R = window.MZ_RAYAN;
+    if (!R) { add('تقدر تعرف قيمة أسهمك من خدمة العملاء 👇', 'b', true); return; }
+    add('كم تسوى أسهمي؟', 'u'); typing(true);
+    R.load().then(d => {
+      typing(false);
+      if (!d) { add('ما قدرت أجيب سعر السهم الحين 🙏 كلّم خدمة العملاء ويعطونك القيمة', 'b', true); return; }
+      const m = msgEl('من أي دولة أنت؟ عشان أعطيك القيمة بعملتك 👇<div class="flags">' + R.COUNTRIES.map(c => `<button type="button" data-id="${c.id}">${c.flag}${c.name}</button>`).join('') + '</div>');
+      m.querySelectorAll('.flags button').forEach(b => b.onclick = () => {
+        const c = R.COUNTRIES.find(x => x.id === b.dataset.id); R.setCountry(c.id);
+        m.querySelector('.flags').remove(); add(c.name, 'u');
+        const q = msgEl('كم عدد أسهمك في مصرف الريان؟ أغلب مكتتبين 2006 عندهم 1410 سهم<div class="sh"><input type="number" inputmode="numeric" min="1" dir="ltr" value="' + d.shares + '"><button type="button">احسب</button></div>');
+        const inp = q.querySelector('input'), go = q.querySelector('button');
+        const run = () => {
+          const n = Math.floor(Number(inp.value) || 0); if (n <= 0) { inp.focus(); return; }
+          q.querySelector('.sh').remove(); add(n + ' سهم', 'u');
+          const r = R.calc(d, n, c.id);
+          const v = msgEl('');
+          v.classList.add('val');
+          v.innerHTML = `سعر إغلاق سهم مصرف الريان ${R.dayLabel(d)}: ${d.price.toFixed(3)} ريال قطري<br>${n} سهم × ${d.price.toFixed(3)} = ${R.fmt(r.qar)} ريال قطري` +
+            (r.div > 0 ? `<br>+ أرباح متراكمة: ${R.fmt(r.div)} ريال قطري` : '') +
+            `<b class="big">≈ ${R.fmt(r.local, c.dec)} ${c.curName}</b><small>قيمة تقريبية بسعر الإغلاق، قبل الرسوم</small>`;
+          history.push({ role: 'user', content: `كم تسوى ${n} سهم؟ (${c.name})` }, { role: 'assistant', content: `قيمتها تقريباً ${R.fmt(r.local, c.dec)} ${c.curName} بسعر إغلاق ${d.price}` });
+          if (BOT_API) offerLead({ type: 'بيع أسهم', ipo: 'بنك الريان (قطر)' });
+        };
+        go.onclick = run; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); run(); } };
+        inp.focus();
+      });
+    });
+  }
+  { const b = document.createElement('button'); b.type = 'button'; b.textContent = '💰 كم تسوى أسهمي؟'; b.onclick = sharesFlow; quick.appendChild(b); }
+
   QUICK.forEach(item => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = item.q;
     b.onclick = () => {
@@ -150,14 +191,14 @@ const BOT_WA = '966500251313';
   };
   window.MZ_CC_OPTS = ccOpts; window.mzPhone = fullPhone;
 
-  function offerLead() {
+  function offerLead(pre) {
     const m = document.createElement('div'); m.className = 'msg b';
-    m.innerHTML = 'تبغى ترفع طلبك الحين وخدمة العملاء يتواصلون معك؟<br><button type="button" class="wa-link" style="border:none;cursor:pointer;background:#117A34;font-family:inherit">ارفع طلبي ✍️</button>';
-    m.querySelector('button').onclick = () => { m.querySelector('button').remove(); showLead(); };
+    m.innerHTML = 'تبغى ترفع طلبك الحين وخدمة العملاء يتواصلون معك؟<br><button type="button" class="wa-link" style="border:none;cursor:pointer;background:#117A34;font-family:inherit;display:inline-block;padding:8px 16px;margin-top:8px;border-radius:10px">ارفع طلبي ✍️</button>';
+    m.querySelector('button').onclick = () => { m.querySelector('button').remove(); showLead(pre); };
     body.appendChild(m); body.scrollTop = body.scrollHeight;
   }
 
-  function showLead() {
+  function showLead(pre) {
     if (!BOT_API) { add('تقدر ترفع طلبك مباشرة مع خدمة العملاء على الواتساب 👇', 'b', true); return; }
     const f = document.createElement('form'); f.className = 'lead';
     f.innerHTML = `<b>📝 بيانات طلبك</b>
@@ -188,6 +229,11 @@ const BOT_WA = '966500251313';
         btn.disabled = false; btn.textContent = 'إرسال الطلب';
       }
     };
+    // تعبئة تلقائية: مفتاح الدولة من اختيار العميل، ونوع الطلب إذا جا من الحاسبة
+    const R = window.MZ_RAYAN;
+    if (R) { const c = R.COUNTRIES.find(x => x.id === R.country); if (c) f.cc.value = c.cc; }
+    if (pre && pre.type) f.type.value = pre.type;
+    if (pre && pre.ipo) f.ipo.value = pre.ipo;
     body.appendChild(f); body.scrollTop = body.scrollHeight;
     f.querySelector('input').focus();
     if (BOT_TURNSTILE) loadTurnstile(() => window.turnstile.render(f.querySelector('.ts'), { sitekey: BOT_TURNSTILE, size: 'flexible' }));
@@ -224,6 +270,8 @@ const BOT_WA = '966500251313';
     }
     busy = false; sendBtn.disabled = false; input.focus();
   };
+
+  window.MZ_BOT = { open: () => toggle(true), sell: () => { toggle(true); add('أبي أبيع أسهمي', 'u'); showLead({ type: 'بيع أسهم', ipo: 'بنك الريان (قطر)' }); } };
 
   // أي رابط في الموقع عليه data-open-bot يفتح المساعد
   document.querySelectorAll('[data-open-bot]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toggle(true); }));

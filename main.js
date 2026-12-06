@@ -129,25 +129,3 @@ document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggl
   if (d.open) document.querySelectorAll('.faq details').forEach(o => { if (o !== d) o.open = false; });
 }));
 
-// ===== سعر إغلاق سهم الريان (يتحدث تلقائياً كل يوم تداول) =====
-(async () => {
-  const box = document.getElementById('rayan-price');
-  if (!box) return;
-  try {
-    const r = await fetch('data/rayan-price.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return;
-    const d = await r.json();
-    if (!(d && d.price > 0)) return;
-    const money = n => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const $ = id => document.getElementById(id);
-    const day = new Date(d.date + 'T12:00:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    $('rp-date').textContent = 'إغلاق يوم ' + day;
-    $('rp-price').textContent = Number(d.price).toFixed(3);
-    $('rp-shares').textContent = d.shares;
-    $('rp-calc').textContent = d.shares + ' × ' + Number(d.price).toFixed(3);
-    $('rp-value').textContent = money(d.value);
-    if (d.accumulated_dividends > 0) { $('rp-div').textContent = money(d.accumulated_dividends); $('rp-div-row').hidden = false; }
-    $('rp-total').textContent = money(d.total);
-    box.hidden = false;
-  } catch (e) { /* إذا ما وصل السعر، القسم يظل مخفي */ }
-})();

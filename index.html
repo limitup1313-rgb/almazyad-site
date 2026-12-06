@@ -103,6 +103,34 @@
   </div>
 </section>
 
+<section class="h-calc" id="calc" hidden>
+  <div class="container">
+    <div class="calc-card">
+      <h2>💰 كم تسوى أسهمك في مصرف الريان؟</h2>
+      <p class="calc-day" id="calc-day"></p>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <label class="calc-label" for="calc-shares">عدد أسهمك</label>
+          <input id="calc-shares" type="number" inputmode="numeric" min="0" step="1" dir="ltr" value="1410">
+          <span class="calc-label">دولتك</span>
+          <div class="calc-countries" id="calc-countries" role="group" aria-label="اختر دولتك"></div>
+        </div>
+        <div class="calc-result" aria-live="polite">
+          <span class="calc-result-lbl">قيمة أسهمك</span>
+          <div class="calc-main" dir="ltr"><span id="calc-main">0</span></div>
+          <span class="calc-cur" id="calc-cur"></span>
+          <p class="calc-detail" id="calc-detail"></p>
+          <p class="calc-note">قيمة تقريبية بسعر إغلاق اليوم، قبل الرسوم</p>
+        </div>
+      </div>
+      <div class="calc-btns">
+        <a href="#contact" class="btn h-btn-gold" id="calc-sell">أبي أبيع أسهمي</a>
+        <a href="#" class="btn calc-ask" data-open-bot>🤖 اسأل المساعد</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="ipos" class="h-ipos">
   <div class="container h-certs">
       <a href="#contact" class="cert" style="--c:#8A1538">
@@ -226,6 +254,7 @@
 <button class="to-top" id="toTop" aria-label="للأعلى">↑</button>
 
 <script src="main.js"></script>
+<script src="rayan.js"></script>
 <script src="bot.js"></script>
 <script src="stock.js"></script>
 </body>
