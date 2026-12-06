@@ -189,3 +189,5 @@ body{background:var(--paper);color:var(--ink)}
 @media (max-width:380px){.calc-countries{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.calc-btns{flex-direction:column}.calc-btns .btn{width:100%}.calc-chip{font-size:.88rem;padding:9px 6px}}
 .calc-upd{margin-top:6px;opacity:.8}
+.calc-day{margin-bottom:8px}
+.calc-upd-top{display:inline-block;position:relative;margin:0 0 22px;padding:6px 14px;border-radius:999px;background:#FFF8E6;border:1px solid var(--gold-l);color:#6B5418;font-size:.92rem;font-weight:700}
