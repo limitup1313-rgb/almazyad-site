@@ -1,11 +1,11 @@
 {
   "symbol": "MARK",
-  "date": "2026-12-15",
-  "price": 2.079,
+  "date": "2026-12-16",
+  "price": 2.069,
   "shares": 1410,
-  "value": 2931.39,
+  "value": 2917.29,
   "accumulated_dividends": 0,
-  "total": 2931.39,
+  "total": 2917.29,
   "currency": "QAR",
   "rates": {
     "QAR": 1,
@@ -15,5 +15,5 @@
     "OMR": 0.105632,
     "KWD": 0.085137
   },
-  "updated_at": "2026-12-16T04:45:47.940Z"
+  "updated_at": "2026-12-16T19:56:11.884Z"
 }
